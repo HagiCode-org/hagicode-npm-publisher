@@ -21,7 +21,7 @@ Conventions for working in `hagicode-npm-publisher`, the composite GitHub Action
 
 - `.github/workflows/release-draft.yml` drafts the next `vX.Y.Z` release on every push to `main`, through `HagiCode-org/hagi-release-drafter`. It never publishes. Use Conventional Commits so the bump is right (`feat` is minor, `feat!` or `BREAKING CHANGE:` is major, anything else is patch).
 - Publishing the draft in the GitHub UI creates the tag. `release-tags.yml` then moves the floating major tag (`v1`) that callers reference.
-- No `v1.x` tag exists yet (only `v0` and `v0.1.0`). Run the workflow once by hand with `version: 1.0.0` to cut the first `v1` release, since callers reference `@v1`.
+- No `v1.x` tag exists yet (tags so far: `v0`, `v0.1.0`, `v0.1.1`). Run the workflow once by hand with `version: 1.0.0` to cut the first `v1` release, since callers reference `@v1`.
 - `package.json` stays `private` at `0.1.0`. The release tag is the version; do not bump the manifest.
 
 ## Hard rules
@@ -58,3 +58,5 @@ Run the suite with `NODE_OPTIONS=--max-old-space-size=24576` on a shared machine
 - `test/golden/`: golden diagnostics, summaries, resolved contexts and the `g`-prefix table.
 - `test/profiles/`: one input profile per existing caller.
 - `docs/`: `trusted-publishing-notes.md` (verified npm facts) and `caller-profiles.md` (caller mapping and migration runbook).
+- `.github/workflows/`: `ci.yml`, `release-draft.yml`, `release-tags.yml` (see Releasing this action).
+- `.gitea/workflows/sync-main.yml`: keeps GitHub's `main` following this repository's `main` on the NAS, fast-forward only. It does not publish, tag or release.
