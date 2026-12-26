@@ -60,3 +60,4 @@ Run the suite with `NODE_OPTIONS=--max-old-space-size=24576` on a shared machine
 - `docs/`: `trusted-publishing-notes.md` (verified npm facts) and `caller-profiles.md` (caller mapping and migration runbook).
 - `.github/workflows/`: `ci.yml`, `release-draft.yml`, `release-tags.yml` (see Releasing this action).
 - `.gitea/workflows/sync-main.yml`: keeps GitHub's `main` following this repository's `main` on the NAS, fast-forward only. It does not publish, tag or release.
+- `.hagicode/project.yaml`: declares the workflow form `local-hub-source`. Commit on `main` and run `git push origin main`; `origin` is the NAS Gitea hub, which relays to GitHub. Do not push to the GitHub remote directly.
