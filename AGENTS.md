@@ -54,6 +54,7 @@ Run the suite with `NODE_OPTIONS=--max-old-space-size=24576` on a shared machine
 - `scripts/lib/`: `inputs`, `semver`, `version`, `packages`, `registry`, `exec`, `diagnostics`, `summary`, `state`, `context`, `tags`, `pack-rules`, `redact`, `errors`.
 - `scripts/`: one entry point per step (`resolve-context`, `stamp-versions`, `verify-lockfile`, `verify-packages`, `publish`, `summarize`), plus `cli.mjs` for maintainers and `release-tag.mjs` for the floating tag.
 - `test/unit/`, `test/action-contract.test.mjs`, `test/readme-parity.test.mjs`: tests.
+- `test/support/`: shared test harness, golden and profile helpers; `test/regenerate-goldens.mjs` writes the golden files.
 - `test/fixtures/`: sample packages, npm/pnpm shims, event payloads, npm outputs.
 - `test/golden/`: golden diagnostics, summaries, resolved contexts and the `g`-prefix table.
 - `test/profiles/`: one input profile per existing caller.
